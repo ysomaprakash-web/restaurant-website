@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>Royal Restaurant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+    <div class="logo"> Royal Restaurant</div>
+    <nav id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#cart">Cart <span id="cart-badge" class="badge">0</span></a>
+        <a href="#booking">Booking</a>
+        <a href="#payment">Payment</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <p class="tagline">✦ Authentic Flavours Since 2010 ✦</p>
+        <h1>Welcome to<br><span>Royal Restaurant</span></h1>
+        <p class="sub">Delicious Food &nbsp;|&nbsp; Luxury Dining &nbsp;|&nbsp; Fast Service</p>
+        <a href="#menu" class="btn">Explore Menu <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="scroll-down">↓</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-grid">
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Restaurant">
+            <div class="about-badge">Est. 2010</div>
+        </div>
+        <div class="about-text">
+            <span class="section-label">Our Story</span>
+            <h2>About Us</h2>
+            <p>We provide <strong>fresh and hygienic food</strong> with a premium dining experience. From classic South Indian breakfast to rich Mughal biryanis — every dish is crafted with love.</p>
+            <p>Customer satisfaction is our <strong>top priority</strong>. Dine in or order online — Royal quality, always.</p>
+            <div class="about-stats">
+                <div><h3>50+</h3><p>Menu Items</p></div>
+                <div><h3>10K+</h3><p>Happy Customers</p></div>
+                <div><h3>15+</h3><p>Years of Service</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <span class="section-label">What We Serve</span>
+    <h2>Our Menu</h2>
+
+    <!-- CATEGORY TABS -->
+    <div class="category-tabs">
+        <button class="tab active" onclick="filterMenu('all')">🍽 All</button>
+        <button class="tab" onclick="filterMenu('southindian')">🥘 South Indian</button>
+        <button class="tab" onclick="filterMenu('fastfood')">🍔 Fast Food</button>
+        <button class="tab" onclick="filterMenu('rice')">🍚 Rice & Biryani</button>
+        <button class="tab" onclick="filterMenu('desserts')">🍰 Desserts</button>
+        <button class="tab" onclick="filterMenu('drinks')">🥤 Drinks</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+
+        <!-- SOUTH INDIAN -->
+        <div class="card" data-category="southindian">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&q=80" alt="Masala Dosa">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Masala Dosa</h3>
+                <p class="desc">Crispy dosa with spiced potato filling</p>
+                <div class="card-footer">
+                    <span class="price">₹99</span>
+                    <button onclick="addToCart('Masala Dosa',99)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="southindian">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80" alt="Idli Sambar">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Idli Sambar</h3>
+                <p class="desc">Soft steamed idlis with hot sambar & chutney</p>
+                <div class="card-footer">
+                    <span class="price">₹79</span>
+                    <button onclick="addToCart('Idli Sambar',79)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="southindian">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80" alt="Pongal">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Ven Pongal</h3>
+                <p class="desc">Creamy rice & lentil dish with ghee & pepper</p>
+                <div class="card-footer">
+                    <span class="price">₹89</span>
+                    <button onclick="addToCart('Ven Pongal',89)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="southindian">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=400&q=80" alt="Uttapam">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Onion Uttapam</h3>
+                <p class="desc">Thick pancake with onions & coriander topping</p>
+                <div class="card-footer">
+                    <span class="price">₹109</span>
+                    <button onclick="addToCart('Onion Uttapam',109)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAST FOOD -->
+        <div class="card" data-category="fastfood">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Pizza">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Veg Pizza</h3>
+                <p class="desc">Loaded with fresh veggies & cheese</p>
+                <div class="card-footer">
+                    <span class="price">₹199</span>
+                    <button onclick="addToCart('Veg Pizza',199)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="fastfood">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burger">
+                <span class="nonveg-tag">🔴 Non-Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Chicken Burger</h3>
+                <p class="desc">Juicy chicken patty with fresh lettuce & sauce</p>
+                <div class="card-footer">
+                    <span class="price">₹169</span>
+                    <button onclick="addToCart('Chicken Burger',169)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="fastfood">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80" alt="Pasta">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Pasta Arabiata</h3>
+                <p class="desc">Spicy tomato sauce pasta with herbs</p>
+                <div class="card-footer">
+                    <span class="price">₹179</span>
+                    <button onclick="addToCart('Pasta Arabiata',179)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="fastfood">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80" alt="Sandwich">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Club Sandwich</h3>
+                <p class="desc">Triple-layer toasted sandwich with veggies</p>
+                <div class="card-footer">
+                    <span class="price">₹139</span>
+                    <button onclick="addToCart('Club Sandwich',139)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="fastfood">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1630431341973-02e1b662ec35?w=400&q=80" alt="French Fries">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>French Fries</h3>
+                <p class="desc">Golden crispy fries with seasoning</p>
+                <div class="card-footer">
+                    <span class="price">₹119</span>
+                    <button onclick="addToCart('French Fries',119)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RICE & BIRYANI -->
+        <div class="card" data-category="rice">
+            <div class="card-img-wrap">
+                <img src="D:\image\Chicken Biryani.jpg"alt="Chicken Biryani">
+                <span class="nonveg-tag">🔴 Non-Veg</span>
+                <span class="popular-tag">⭐ Popular</span>
+            </div>
+            <div class="card-body">
+                <h3>Chicken Biryani</h3>
+                <p class="desc">Aromatic basmati rice with tender chicken pieces</p>
+                <div class="card-footer">
+                    <span class="price">₹249</span>
+                    <button onclick="addToCart('Chicken Biryani',249)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="rice">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400&q=80" alt="Veg Biryani">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Veg Biryani</h3>
+                <p class="desc">Fragrant rice with fresh seasonal vegetables</p>
+                <div class="card-footer">
+                    <span class="price">₹179</span>
+                    <button onclick="addToCart('Veg Biryani',179)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="rice">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80" alt="Fried Rice">
+                <span class="nonveg-tag">🔴 Non-Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Egg Fried Rice</h3>
+                <p class="desc">Wok-tossed rice with eggs & vegetables</p>
+                <div class="card-footer">
+                    <span class="price">₹159</span>
+                    <button onclick="addToCart('Egg Fried Rice',159)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="rice">
+            <div class="card-img-wrap">
+                <img src="D:\image\MuttonBiryani.jpg"alt="Mutton Biryani">
+                <span class="nonveg-tag">🔴 Non-Veg</span>
+                <span class="popular-tag">⭐ Popular</span>
+            </div>
+            <div class="card-body">
+                <h3>Mutton Biryani</h3>
+                <p class="desc">Slow-cooked mutton with royal spice blend</p>
+                <div class="card-footer">
+                    <span class="price">₹299</span>
+                    <button onclick="addToCart('Mutton Biryani',299)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DESSERTS -->
+        <div class="card" data-category="desserts">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt="Ice Cream">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Ice Cream</h3>
+                <p class="desc">Creamy 3-scoop dessert — vanilla, chocolate, strawberry</p>
+                <div class="card-footer">
+                    <span class="price">₹89</span>
+                    <button onclick="addToCart('Ice Cream',89)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="desserts">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Chocolate Cake">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Chocolate Cake</h3>
+                <p class="desc">Rich dark chocolate layers with ganache</p>
+                <div class="card-footer">
+                    <span class="price">₹149</span>
+                    <button onclick="addToCart('Chocolate Cake',149)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="desserts">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Gulab Jamun">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Gulab Jamun</h3>
+                <p class="desc">Soft milk dumplings soaked in rose syrup</p>
+                <div class="card-footer">
+                    <span class="price">₹69</span>
+                    <button onclick="addToCart('Gulab Jamun',69)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="card" data-category="drinks">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" alt="Lassi">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Sweet Lassi</h3>
+                <p class="desc">Chilled yogurt drink with cardamom & rose</p>
+                <div class="card-footer">
+                    <span class="price">₹59</span>
+                    <button onclick="addToCart('Sweet Lassi',59)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="drinks">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?w=400&q=80" alt="Mango Juice">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Mango Juice</h3>
+                <p class="desc">Fresh Alphonso mango blended to perfection</p>
+                <div class="card-footer">
+                    <span class="price">₹79</span>
+                    <button onclick="addToCart('Mango Juice',79)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-category="drinks">
+            <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" alt="Filter Coffee">
+                <span class="veg-tag">🟢 Veg</span>
+            </div>
+            <div class="card-body">
+                <h3>Filter Coffee</h3>
+                <p class="desc">Traditional South Indian filter kaapi</p>
+                <div class="card-footer">
+                    <span class="price">₹49</span>
+                    <button onclick="addToCart('Filter Coffee',49)"><i class="fas fa-plus"></i> Add</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+    <span class="section-label">Your Order</span>
+    <h2>🛒 Your Cart</h2>
+    <div id="cart-items">
+        <div class="empty-cart">
+            <p>🍽 Your cart is empty</p>
+            <a href="#menu" class="btn">Browse Menu</a>
+        </div>
+    </div>
+    <div id="cart-summary" style="display:none;">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+        <div class="summary-row"><span>GST (5%)</span><span id="gst">₹0</span></div>
+        <div class="summary-row total-row"><span>Total</span><span id="total">₹0</span></div>
+        <button class="checkout-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Proceed to Booking <i class="fas fa-arrow-right"></i></button>
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+    <span class="section-label">Reserve Your Spot</span>
+    <h2>Table Booking</h2>
+    <div class="booking-form">
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> Your Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-calendar"></i> Date</label>
+                <input type="date" id="date">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-clock"></i> Time</label>
+                <input type="time" id="time">
+            </div>
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-users"></i> Number of Guests</label>
+            <select id="guests">
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="3">3 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="5+">5+ Persons</option>
+            </select>
+        </div>
+        <button class="book-btn" onclick="confirmBooking()"><i class="fas fa-check"></i> Confirm Booking</button>
+        <div id="booking-msg" class="booking-msg"></div>
+    </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+    <span class="section-label">Easy & Secure</span>
+    <h2>Payment</h2>
+    <div class="payment-box">
+        <p>Scan & Pay using <strong>GPay / PhonePe / Paytm</strong></p>
+        <div class="qr-placeholder">
+            <i class="fas fa-qrcode"></i>
+            <p>Upload your GPay QR here</p>
+            <small>(Replace the QR image in the code)</small>
+        </div>
+        <p class="upi-id">UPI ID: <strong>royalrestaurant@okaxis</strong></p>
+        <button class="pay-btn" onclick="sendWhatsApp()">
+            <i class="fab fa-whatsapp"></i> Payment Done — Send Order on WhatsApp
+        </button>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <span class="section-label">Get In Touch</span>
+    <h2>Contact Us</h2>
+    <div class="contact-grid">
+        <div class="contact-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Location</h3>
+            <p>Chennai, Tamil Nadu, India</p>
+        </div>
+        <div class="contact-card">
+            <i class="fas fa-phone"></i>
+            <h3>Phone</h3>
+            <p>+91 9876543210</p>
+        </div>
+        <div class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <p>royalrestaurant@gmail.com</p>
+        </div>
+        <div class="contact-card">
+            <i class="fas fa-clock"></i>
+            <h3>Hours</h3>
+            <p>7:00 AM – 11:00 PM</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Royal Restaurant. All Rights Reserved. Made with ❤️</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
